@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marwa Hafez — Senior Programmer &amp; Warehouse Supervisor</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --black:#0b0b0a;
+    --white:#ffffff;
+    --off-white:#f3f2ee;
+    --line:#dcdad3;
+    --line-soft:#e8e6e0;
+    --gray:#78766f;
+    --gray-dark:#4a4844;
+    --ease:cubic-bezier(.16,.8,.24,1);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--white);
+    color:var(--black);
+    overflow-x:hidden;
+    font-weight:400;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%;}
+  .icon{
+    width:1em;
+    height:1em;
+    display:inline-block;
+    vertical-align:-0.15em;
+    fill:currentColor;
+    flex-shrink:0;
+  }
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+
+  h1,h2,h3,.disp{
+    font-family:'Space Grotesk',sans-serif;
+    letter-spacing:-0.01em;
+  }
+
+  .eyebrow{
+    font-family:'Inter',sans-serif;
+    font-size:.72rem;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--gray);
+    font-weight:500;
+  }
+
+  .wrap{
+    max-width:1240px;
+    margin:0 auto;
+    padding:0 56px;
+  }
+
+  .boxed-title{
+    display:inline-block;
+    border:1.5px solid var(--black);
+    padding:14px 30px;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    font-size:.85rem;
+    letter-spacing:.3em;
+    text-transform:uppercase;
+  }
+
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .8s var(--ease), transform .8s var(--ease);
+  }
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ============ NAV ============ */
+  .nav{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:100;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:26px 56px;
+    mix-blend-mode:difference;
+    transition:padding .4s var(--ease);
+  }
+  .nav.scrolled{padding:16px 56px;}
+  .nav-mark{
+    width:38px;height:38px;
+    border:1.4px solid var(--white);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:.8rem;
+    color:var(--white);
+    letter-spacing:.02em;
+  }
+  .nav-links{
+    display:flex;
+    align-items:center;
+    gap:38px;
+  }
+  .nav-links a{
+    font-size:.7rem;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--white);
+    font-weight:500;
+    position:relative;
+    padding-bottom:4px;
+  }
+  .nav-links a:not(.nav-cta)::after{
+    content:'';
+    position:absolute;
+    left:0;bottom:0;
+    width:0;height:1px;
+    background:var(--white);
+    transition:width .35s var(--ease);
+  }
+  .nav-links a:not(.nav-cta):hover::after{width:100%;}
+  .nav-cta{
+    border:1.4px solid var(--white);
+    border-radius:999px;
+    padding:9px 22px !important;
+  }
+  .nav-toggle{
+    display:none;
+    width:34px;height:34px;
+    border:1.4px solid var(--white);
+    align-items:center;justify-content:center;
+    cursor:pointer;
+    color:var(--white);
+    font-size:1.1rem;
+  }
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    overflow:hidden;
+  }
+  .hero-left{
+    position:relative;
+    width:47%;
+    background:var(--off-white);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:0 0 0 56px;
+    z-index:2;
+  }
+  .hero-right{
+    position:relative;
+    width:53%;
+    background:var(--black);
+    margin-left:-9vw;
+    clip-path:polygon(16% 0, 100% 0, 100% 100%, 0% 100%);
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    overflow:hidden;
+  }
+  .hero-right .portrait{
+    width:100%;
+    height:100%;
+    position:absolute;
+    inset:0;
+    background:#161615;
+  }
+  .hero-right .portrait img{
+    width:100%;height:100%;object-fit:cover;object-position:center top;
+    opacity:.95;
+  }
+  .portrait-empty-tag{
+    position:absolute;
+    bottom:38px; right:40px;
+    font-size:.65rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:rgba(255,255,255,.34);
+    text-align:right;
+    line-height:1.6;
+  }
+  .hero-copy{max-width:420px;}
+  .hero-hi{
+    font-size:.95rem;
+    color:var(--gray-dark);
+    margin-bottom:18px;
+    font-weight:400;
+  }
+  .hero-name{
+    font-size:clamp(2.6rem,4.6vw,4.4rem);
+    font-weight:700;
+    line-height:1.02;
+    margin-bottom:22px;
+  }
+  .hero-title{
+    font-size:1rem;
+    color:var(--gray);
+    line-height:1.7;
+    max-width:340px;
+    margin-bottom:36px;
+    padding-left:18px;
+    border-left:1.5px solid var(--black);
+  }
+  .hero-icons{
+    display:flex;
+    gap:14px;
+  }
+  .hero-icons a{
+    width:42px;height:42px;
+    border:1.4px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.05rem;
+    transition:background .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease);
+  }
+  .hero-icons a:hover{
+    background:var(--black);
+    border-color:var(--black);
+    color:var(--white);
+  }
+  .hero-actions{
+    display:flex;
+    align-items:center;
+    gap:22px;
+    margin-bottom:30px;
+  }
+  .btn-cv{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:var(--black);
+    color:var(--white);
+    border:1.4px solid var(--black);
+    padding:14px 26px;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:.78rem;
+    font-weight:600;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    border-radius:999px;
+    transition:background .3s var(--ease), color .3s var(--ease);
+  }
+  .btn-cv:hover{background:transparent;color:var(--black);}
+  .btn-cv .icon{width:1.05em;height:1.05em;}
+  .scroll-cue{
+    position:absolute;
+    bottom:40px;
+    left:56px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:var(--gray-dark);
+    z-index:2;
+  }
+  .scroll-cue .ln{width:34px;height:1px;background:var(--gray-dark);}
+  .scroll-cue span{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;}
+
+  /* ============ DIVIDER ============ */
+  .divider{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    padding:64px 0;
+    color:var(--line);
+    font-size:.9rem;
+    letter-spacing:.3em;
+  }
+  .divider .ln{width:70px;height:1px;background:var(--line);}
+
+  /* ============ ABOUT ============ */
+  .about{
+    background:var(--off-white);
+    padding:100px 0 120px;
+    text-align:center;
+    position:relative;
+  }
+  .about .wrap{position:relative;}
+  .about-title-row{
+    display:flex;justify-content:center;margin-bottom:40px;
+  }
+  .about-copy{
+    max-width:680px;
+    margin:0 auto 36px;
+    font-size:1.08rem;
+    line-height:1.85;
+    color:var(--gray-dark);
+    font-weight:300;
+  }
+  .explore-row{
+    display:flex;align-items:center;justify-content:center;gap:16px;
+    margin-bottom:20px;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    font-size:.72rem;
+    letter-spacing:.26em;
+  }
+  .explore-row .bar{width:1px;height:14px;background:var(--black);}
+
+  .capabilities{
+    margin-top:80px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:0;
+    text-align:left;
+    border-top:1px solid var(--line);
+  }
+  .cap{
+    padding:44px 34px;
+    border-right:1px solid var(--line);
+    position:relative;
+  }
+  .cap:last-child{border-right:none;}
+  .cap-index{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:.72rem;
+    color:var(--gray);
+    letter-spacing:.1em;
+    margin-bottom:26px;
+    display:block;
+  }
+  .cap h3{
+    font-size:1.15rem;
+    font-weight:600;
+    letter-spacing:.06em;
+    margin-bottom:14px;
+    text-transform:uppercase;
+  }
+  .cap p{
+    font-size:.92rem;
+    line-height:1.7;
+    color:var(--gray);
+    font-weight:300;
+  }
+
+  /* ============ SKILLS ============ */
+  .skills{
+    padding:120px 0;
+    background:var(--white);
+  }
+  .section-head{
+    display:flex;
+    justify-content:center;
+    margin-bottom:76px;
+  }
+  .skills-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0 90px;
+  }
+  .skill-group-label{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:.78rem;
+    font-weight:600;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--black);
+    margin-bottom:28px;
+    padding-bottom:16px;
+    border-bottom:1px solid var(--black);
+  }
+  .skill-list li{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 0;
+    border-bottom:1px solid var(--line-soft);
+    font-size:1.02rem;
+    font-weight:400;
+  }
+  .skill-list li:last-child{border-bottom:none;}
+  .skill-list li i{color:var(--gray);font-size:1rem;}
+
+  /* ============ LANGUAGES ============ */
+  .languages{
+    background:var(--black);
+    color:var(--white);
+    padding:100px 0;
+  }
+  .lang-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:40px;
+  }
+  .lang-heading{
+    max-width:280px;
+  }
+  .lang-heading .eyebrow{color:rgba(255,255,255,.5);}
+  .lang-heading h2{
+    font-size:1.9rem;
+    margin-top:14px;
+    font-weight:600;
+  }
+  .lang-items{
+    display:flex;
+    gap:70px;
+  }
+  .lang-item{
+    text-align:left;
+  }
+  .lang-item .num{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:.7rem;
+    color:rgba(255,255,255,.4);
+    letter-spacing:.15em;
+    display:block;
+    margin-bottom:10px;
+  }
+  .lang-item h3{
+    font-size:1.6rem;
+    font-weight:500;
+    padding-bottom:14px;
+    border-bottom:1px solid rgba(255,255,255,.25);
+    min-width:150px;
+  }
+
+  /* ============ EXPERIENCE ============ */
+  .experience{
+    padding:130px 0;
+  }
+  .timeline{
+    margin-top:70px;
+    position:relative;
+    padding-left:44px;
+  }
+  .timeline::before{
+    content:'';
+    position:absolute;
+    left:0;top:6px;bottom:6px;
+    width:1px;
+    background:var(--line);
+  }
+  .tl-item{
+    position:relative;
+    padding-bottom:64px;
+  }
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:'';
+    position:absolute;
+    left:-49px;top:6px;
+    width:9px;height:9px;
+    border-radius:50%;
+    background:var(--black);
+  }
+  .tl-company{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:.72rem;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--gray);
+    margin-bottom:10px;
+  }
+  .tl-row{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    border-bottom:1px solid var(--line-soft);
+    padding-bottom:26px;
+  }
+  .tl-title{
+    font-size:1.5rem;
+    font-weight:600;
+    font-family:'Space Grotesk',sans-serif;
+  }
+  .tl-years{
+    font-size:1rem;
+    color:var(--gray);
+    font-variant-numeric:tabular-nums;
+  }
+
+  /* ============ EDUCATION ============ */
+  .education{
+    background:var(--off-white);
+    padding:120px 0;
+  }
+  .edu-inner{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:30px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:46px;
+  }
+  .edu-name{
+    font-size:clamp(2rem,4vw,3.2rem);
+    font-weight:700;
+    max-width:640px;
+    line-height:1.15;
+  }
+  .edu-faculty{
+    max-width:280px;
+    font-size:.95rem;
+    color:var(--gray);
+    line-height:1.7;
+  }
+
+  /* ============ CERTIFICATIONS ============ */
+  .certs{
+    padding:120px 0;
+  }
+  .cert-list{
+    margin-top:70px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .cert-item{
+    background:var(--white);
+    padding:44px 40px;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+  .cert-year{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:2.2rem;
+    font-weight:700;
+    color:var(--line);
+  }
+  .cert-name{
+    font-size:1.15rem;
+    font-weight:600;
+    font-family:'Space Grotesk',sans-serif;
+  }
+
+  /* ============ CONTACT ============ */
+  .contact{
+    background:var(--black);
+    color:var(--white);
+    padding:140px 0 90px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .contact-heading{
+    font-size:clamp(2.4rem,6vw,5.2rem);
+    font-weight:700;
+    line-height:1.02;
+    margin-bottom:60px;
+  }
+  .contact-grid{
+    display:flex;
+    justify-content:center;
+    gap:0;
+    flex-wrap:wrap;
+    border-top:1px solid rgba(255,255,255,.18);
+    border-bottom:1px solid rgba(255,255,255,.18);
+  }
+  .contact-item{
+    flex:1;
+    min-width:220px;
+    padding:38px 24px;
+    border-right:1px solid rgba(255,255,255,.18);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:14px;
+  }
+  .contact-item:last-child{border-right:none;}
+  .contact-item i{font-size:1.4rem;color:rgba(255,255,255,.6);}
+  .contact-item .lbl{
+    font-size:.68rem;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:rgba(255,255,255,.45);
+  }
+  .contact-item .val{
+    font-size:1.02rem;
+    font-family:'Space Grotesk',sans-serif;
+  }
+
+  /* ============ FOOTER ============ */
+  footer{
+    background:var(--black);
+    color:rgba(255,255,255,.7);
+    padding:34px 0;
+  }
+  .footer-inner{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .footer-name{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    color:var(--white);
+    font-size:.95rem;
+  }
+  .footer-role{
+    font-size:.75rem;
+    color:rgba(255,255,255,.45);
+  }
+  .footer-copy{
+    font-size:.75rem;
+    color:rgba(255,255,255,.4);
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:1080px){
+    .wrap{padding:0 34px;}
+    .nav{padding:22px 34px;}
+    .hero-left{padding-left:34px;}
+    .capabilities{grid-template-columns:1fr;}
+    .cap{border-right:none;border-bottom:1px solid var(--line);}
+    .skills-grid{grid-template-columns:1fr;gap:56px 0;}
+    .cert-list{grid-template-columns:1fr;}
+    .contact-item{flex:1 1 45%;border-bottom:1px solid rgba(255,255,255,.18);}
+  }
+
+  @media (max-width:820px){
+    .hero{flex-direction:column;min-height:auto;}
+    .hero-left,.hero-right{width:100%;}
+    .hero-left{
+      padding:150px 28px 60px;
+      min-height:auto;
+    }
+    .hero-right{
+      margin-left:0;
+      height:62vh;
+      clip-path:polygon(0 8%, 100% 0, 100% 100%, 0 100%);
+    }
+    .scroll-cue{display:none;}
+    .nav-links{
+      position:fixed;
+      inset:0;
+      background:var(--black);
+      flex-direction:column;
+      justify-content:center;
+      gap:34px;
+      transform:translateX(100%);
+      transition:transform .5s var(--ease);
+      mix-blend-mode:normal;
+    }
+    .nav-links.open{transform:translateX(0);}
+    .nav-links a{font-size:1rem;color:var(--white);}
+    .nav-toggle{display:flex;}
+    .lang-inner{flex-direction:column;align-items:flex-start;}
+    .lang-items{gap:40px;}
+    .edu-inner{flex-direction:column;align-items:flex-start;}
+  }
+
+  @media (max-width:480px){
+    .wrap{padding:0 22px;}
+    .nav{padding:18px 22px;}
+    .hero-left{padding:140px 22px 50px;}
+    .hero-title{padding-left:14px;}
+    .lang-items{flex-direction:column;gap:26px;width:100%;}
+    .lang-item h3{min-width:0;}
+    .contact-item{flex:1 1 100%;}
+    .about{padding:80px 0 90px;}
+    .skills,.experience,.certs,.education{padding:80px 0;}
+    .cert-item{padding:34px 26px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<nav class="nav" id="nav">
+  <div class="nav-mark">MH</div>
+  <div class="nav-links" id="navLinks">
+    <a href="#about">About Me</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact" class="nav-cta">Contact Me</a>
+  </div>
+  <div class="nav-toggle" id="navToggle"><svg class="icon" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg></div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-copy reveal in">
+      <div class="hero-hi">Hi, I am</div>
+      <h1 class="hero-name">Marwa<br>Hafez</h1>
+      <p class="hero-title">Senior Programmer &amp; Hardware<br>Warehouse Supervisor</p>
+      <div class="hero-actions">
+        <a class="btn-cv" href="https://drive.google.com/file/d/1Z_UAnON2On5W2rbvGhbSH5A9PlafzRF-/view?usp=sharing">
+          Download CV
+        </a>
+      </div>
+      <div class="hero-icons">
+        <a href="mailto:Marwathamy2@gmail.com" aria-label="Email"><svg class="icon" viewBox="0 0 256 256"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></svg></a>
+        <a href="tel:01147818753" aria-label="Phone"><svg class="icon" viewBox="0 0 256 256"><path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z"/></svg></a>
+        <a href="https://marawa.vercel.app" target="_blank" rel="noopener" aria-label="Website"><svg class="icon" viewBox="0 0 256 256"><path d="M128,24h0A104,104,0,1,0,232,128,104.12,104.12,0,0,0,128,24Zm88,104a87.61,87.61,0,0,1-3.33,24H174.16a157.44,157.44,0,0,0,0-48h38.51A87.61,87.61,0,0,1,216,128ZM102,168H154a115.11,115.11,0,0,1-26,45A115.27,115.27,0,0,1,102,168Zm-3.9-16a140.84,140.84,0,0,1,0-48h59.88a140.84,140.84,0,0,1,0,48ZM40,128a87.61,87.61,0,0,1,3.33-24H81.84a157.44,157.44,0,0,0,0,48H43.33A87.61,87.61,0,0,1,40,128ZM154,88H102a115.11,115.11,0,0,1,26-45A115.27,115.27,0,0,1,154,88Zm52.33,0H170.71a135.28,135.28,0,0,0-22.3-45.6A88.29,88.29,0,0,1,206.37,88ZM107.59,42.4A135.28,135.28,0,0,0,85.29,88H49.63A88.29,88.29,0,0,1,107.59,42.4ZM49.63,168H85.29a135.28,135.28,0,0,0,22.3,45.6A88.29,88.29,0,0,1,49.63,168Zm98.78,45.6a135.28,135.28,0,0,0,22.3-45.6h35.66A88.29,88.29,0,0,1,148.41,213.6Z"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="portrait">
+      <img src="ug.png" alt="Marwa Hafez">
+    </div>
+    <div class="portrait-empty-tag">Portrait image<br>to be added</div>
+  </div>
+  <div class="scroll-cue">
+    <div class="ln"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-title-row reveal">
+      <div class="boxed-title">About Me</div>
+    </div>
+    <p class="about-copy reveal">
+      Experienced professional with a background in programming, hardware operations, and warehouse
+      management. Skilled in software development, inventory control, warehouse operations, and
+      problem-solving, with strong analytical and organizational abilities. Experienced in improving
+      workflows, maintaining inventory accuracy, and coordinating technical and operational activities
+      to deliver efficient and reliable results.
+    </p>
+    <div class="explore-row reveal">
+      <div class="bar"></div><span>Explore</span><div class="bar"></div>
+    </div>
+
+    <div class="capabilities">
+      <div class="cap reveal">
+        <span class="cap-index">01</span>
+        <h3>Management</h3>
+        <p>Project management and coordination across technical and warehouse operations.</p>
+      </div>
+      <div class="cap reveal">
+        <span class="cap-index">02</span>
+        <h3>Leadership</h3>
+        <p>Leadership, teamwork, effective communication, and staff training &amp; development.</p>
+      </div>
+      <div class="cap reveal">
+        <span class="cap-index">03</span>
+        <h3>Process</h3>
+        <p>Process improvement initiatives, critical thinking, and vendor relationship management.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider reveal"><div class="ln"></div>◇◇◇<div class="ln"></div></div>
+
+<!-- ================= SKILLS ================= -->
+<section class="skills" id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="boxed-title">Skills</div>
+    </div>
+    <div class="skills-grid">
+      <div class="reveal">
+        <div class="skill-group-label">Professional Skills</div>
+        <ul class="skill-list">
+          <li>Project Management <svg class="icon" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></li>
+          <li>Public Relations <svg class="icon" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></li>
+          <li>Teamwork <svg class="icon" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></li>
+          <li>Time Management <svg class="icon" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></li>
+          <li>Leadership <svg class="icon" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></li>
+          <li>Effective Communication <svg class="icon" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></li>
+          <li>Critical Thinking <svg class="icon" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <div class="skill-group-label">Management &amp; Operations</div>
+        <ul class="skill-list">
+          <li>Staff Training and Development <svg class="icon" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></li>
+          <li>Process Improvement Initiatives <svg class="icon" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></li>
+          <li>Vendor Relationship Management <svg class="icon" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LANGUAGES ================= -->
+<section class="languages">
+  <div class="wrap">
+    <div class="lang-inner">
+      <div class="lang-heading reveal">
+        <div class="eyebrow">Languages</div>
+        <h2>Working languages</h2>
+      </div>
+      <div class="lang-items reveal">
+        <div class="lang-item">
+          <span class="num">01</span>
+          <h3>Arabic</h3>
+        </div>
+        <div class="lang-item">
+          <span class="num">02</span>
+          <h3>English</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section class="experience" id="experience">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="boxed-title">Experience</div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-company">CAPMAS</div>
+        <div class="tl-row">
+          <div class="tl-title">Junior Programmer</div>
+          <div class="tl-years">2010 — 2016</div>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-company">CAPMAS</div>
+        <div class="tl-row">
+          <div class="tl-title">Senior Programmer</div>
+          <div class="tl-years">2016 — 2023</div>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-company">New Vision for Computer</div>
+        <div class="tl-row">
+          <div class="tl-title">Warehouse Senior Specialist</div>
+          <div class="tl-years">2023 — 2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EDUCATION ================= -->
+<section class="education" id="education">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="boxed-title">Education</div>
+    </div>
+    <div class="edu-inner reveal">
+      <div class="edu-name">Helwan University</div>
+      <div class="edu-faculty">Faculty of Computer Science and Information System, Cairo</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CERTIFICATIONS ================= -->
+<section class="certs" id="certifications">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="boxed-title">Certifications &amp; Courses</div>
+    </div>
+    <div class="cert-list">
+      <div class="cert-item reveal">
+        <div class="cert-year">2007</div>
+        <div class="cert-name">Visual Basic .NET Course</div>
+      </div>
+      <div class="cert-item reveal">
+        <div class="cert-year">2009</div>
+        <div class="cert-name">IT Essentials Course</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow" style="color:rgba(255,255,255,.5);margin-bottom:18px;">Get in touch</div>
+      <h2 class="contact-heading">Let's work<br>together</h2>
+    </div>
+    <div class="contact-grid reveal">
+      <a class="contact-item" href="mailto:Marwathamy2@gmail.com">
+        <svg class="icon" viewBox="0 0 256 256"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></svg>
+        <span class="lbl">Email</span>
+        <span class="val">Marwathamy2@gmail.com</span>
+      </a>
+      <a class="contact-item" href="tel:01147818753">
+        <svg class="icon" viewBox="0 0 256 256"><path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z"/></svg>
+        <span class="lbl">Phone</span>
+        <span class="val">01147818753</span>
+      </a>
+      <a class="contact-item" href="https://marawa.vercel.app" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 256 256"><path d="M128,24h0A104,104,0,1,0,232,128,104.12,104.12,0,0,0,128,24Zm88,104a87.61,87.61,0,0,1-3.33,24H174.16a157.44,157.44,0,0,0,0-48h38.51A87.61,87.61,0,0,1,216,128ZM102,168H154a115.11,115.11,0,0,1-26,45A115.27,115.27,0,0,1,102,168Zm-3.9-16a140.84,140.84,0,0,1,0-48h59.88a140.84,140.84,0,0,1,0,48ZM40,128a87.61,87.61,0,0,1,3.33-24H81.84a157.44,157.44,0,0,0,0,48H43.33A87.61,87.61,0,0,1,40,128ZM154,88H102a115.11,115.11,0,0,1,26-45A115.27,115.27,0,0,1,154,88Zm52.33,0H170.71a135.28,135.28,0,0,0-22.3-45.6A88.29,88.29,0,0,1,206.37,88ZM107.59,42.4A135.28,135.28,0,0,0,85.29,88H49.63A88.29,88.29,0,0,1,107.59,42.4ZM49.63,168H85.29a135.28,135.28,0,0,0,22.3,45.6A88.29,88.29,0,0,1,49.63,168Zm98.78,45.6a135.28,135.28,0,0,0,22.3-45.6h35.66A88.29,88.29,0,0,1,148.41,213.6Z"/></svg>
+        <span class="lbl">Website</span>
+        <span class="val">marawa.vercel.app</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap footer-inner">
+    <div>
+      <div class="footer-name">Marwa Hafez</div>
+      <div class="footer-role">Senior Programmer &amp; Hardware / Warehouse Supervisor</div>
+    </div>
+    <div class="footer-copy">&copy; 2026 Marwa Hafez. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll state
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+    navToggle.innerHTML = navLinks.classList.contains('open')
+      ? '<svg class="icon" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg>' : '<svg class="icon" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg>';
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    navToggle.innerHTML = '<svg class="icon" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg>';
+  }));
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
